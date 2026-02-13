@@ -1,10 +1,6 @@
-﻿using Microsoft.Graph;
-using System.Diagnostics;
-using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
+﻿using System.Diagnostics;
 
-namespace Graph.Community
+namespace ChaosHandler
 {
     public class GraphTraceHandler : DelegatingHandler
     {
@@ -18,7 +14,6 @@ namespace Graph.Community
             {
                 activity = new Activity("MicrosoftGraphCall");
                 activity.AddTag("method", request.Method.ToString());
-                activity.AddTag("clientRequestId", request.GetRequestContext().ClientRequestId);
               
                 _logger.StartActivity(activity, new { request });
             }
